@@ -492,7 +492,7 @@ section.nums{background:#fff;color:var(--ink);padding:0;border-bottom:1px solid 
 
 /* hero + band + numbers fill exactly one screen (header 69 + band ~57 + numbers ~171) */
 .hero{display:flex;align-items:center;min-height:calc(100vh - 297px);min-height:calc(100svh - 297px)}
-.hero .wrap{width:min(1160px,100% - 40px)}
+.hero .wrap{width:min(1320px,100% - 48px)}
 
 /* how it works: step numbers 1 2 3 */
 #how .grid3{counter-reset:step}
