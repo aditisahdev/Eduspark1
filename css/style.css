@@ -8,7 +8,7 @@ html{scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:16px}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--brand-600);outline-offset:2px}
-.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
 h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em}
 h1{font-size:clamp(2.4rem,5.2vw,3.8rem)}
 h2{font-size:clamp(1.7rem,3vw,2.3rem)}
@@ -42,7 +42,7 @@ header.top nav a:hover{color:var(--brand-600)}
 
 /* hero */
 .hero{background:var(--brand-50);padding:72px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:start}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:2rem;align-items:start}
 .badge{display:inline-flex;align-items:center;gap:.4rem;color:var(--brand-600);font-size:.82rem;font-weight:500;margin-bottom:1.4rem}
 .badge svg{width:15px;height:15px}
 .hero h1 em{display:block;font-style:normal;color:var(--brand-600)}
