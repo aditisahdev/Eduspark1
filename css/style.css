@@ -1105,3 +1105,34 @@ body.home .hero .badge{align-self:center}
 #home-filters .sbox,#home-filters select{height:58px;font-size:1.05rem;padding-inline:1.25rem;width:100%;max-width:none}
 @media(max-width:900px){#home-filters{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){#home-filters{grid-template-columns:1fr}}
+
+/* Fix mobile / desktop-mode vertical blank space in hero */
+body.home .hero{min-height:min(calc(100svh - 300px),560px)}
+@media (orientation:portrait),(max-width:980px){body.home .hero,.hero{min-height:auto;padding-block:32px}}
+
+/* View Details button & College Details Modal */
+button.site.view-details{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--brand-700);font-weight:600}
+button.site.view-details:hover{text-decoration:underline}
+#college-modal{position:fixed;inset:0;z-index:60;background:rgba(10,27,77,.55);backdrop-filter:blur(4px);display:none;place-items:center;padding:1rem}
+#college-modal.open{display:grid}
+.cd-box{position:relative;width:min(620px,100%);max-height:90vh;overflow-y:auto;background:#fff;border-radius:24px;padding:1.8rem;box-shadow:0 40px 80px -30px rgba(10,27,77,.6);text-align:left}
+#college-modal .qe-x{font-size:1.4rem;line-height:1}
+#college-modal label{display:grid;gap:.3rem;font-size:.85rem;font-weight:500;color:var(--ink)}
+#college-modal input,#college-modal select{width:100%;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.cd-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem;padding-right:2.5rem}
+#cd-logo{flex-shrink:0}
+#cd-logo .mk.logo{width:56px;height:56px;overflow:hidden;display:grid;place-items:center;border-radius:12px;background:#fff;border:1px solid var(--line);padding:4px}
+#cd-logo .mk.logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#cd-form .qe-row{margin-bottom:.75rem}
+.cd-type{display:inline-block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--brand-700);margin-bottom:.2rem}
+.cd-head h3{font-size:1.35rem;line-height:1.25;margin:0}
+.cd-loc{font-size:.9rem;color:var(--muted);margin:.2rem 0 0}
+.cd-section{margin-bottom:1rem}
+.cd-section h4,.cd-enq h4{font-size:.9rem;font-weight:600;color:var(--ink);margin:0 0 .5rem}
+.cd-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:.85rem 1rem;background:var(--brand-50);border-radius:10px;margin-bottom:.9rem}
+.cd-meta span{display:block;font-size:.75rem;color:var(--muted)}
+.cd-meta b{font-size:.88rem;color:var(--ink);word-break:break-word}
+.cd-note{font-size:.84rem;color:var(--muted);line-height:1.5;margin:0 0 1.1rem}
+.cd-enq{border-top:1px solid var(--line);padding-top:1rem}
+.cd-enq .btn{width:100%;margin-top:.6rem}
+@media(max-width:560px){.cd-meta{grid-template-columns:1fr}}

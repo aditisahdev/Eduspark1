@@ -1,5 +1,5 @@
 // Eduspark: static site + enquiry API + admin panel. No npm packages needed (Node 22.5+).
-//   node server.js              -> http://localhost:8000   (PORT env var changes it)
+//   node server.js              -> http://localhost:8000   (PORT env var changes it; HOST=127.0.0.1 listens on loopback only, for use behind a proxy)
 //   admin panel                 -> /admin/   password: ADMIN_PASSWORD env var, or data/.admin_password (auto-created)
 "use strict";
 const http = require("node:http");
@@ -57,7 +57,7 @@ const STATUSES = ["new", "contacted", "done"];
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif",
   ".svg": "image/svg+xml", ".webp": "image/webp", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2" };
-const BLOCKED = /^\/(data|\.git|node_modules|server\.js|package(-lock)?\.json|\.)/;
+const BLOCKED = /^\/(data|deploy|functions|scripts|schema\.sql|wrangler\.toml|\.git|node_modules|server\.js|package(-lock)?\.json|\.)/;
 
 const send = (res, code, body, headers = {}) => {
   res.writeHead(code, { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...headers });
@@ -175,7 +175,9 @@ function serveStatic(req, res, url) {
   fs.readFile(file, (err, buf) => {
     const type = MIME[path.extname(file).toLowerCase()];
     if (err || !type) return send(res, 404, "Not found", { "Content-Type": "text/plain" });
-    send(res, 200, buf, { "Content-Type": type });
+    // css/js are versioned with ?v= in the pages, images rarely change; html and admin are never cached
+    const cache = /^\/(assets|css|js)\//.test(rel) ? (rel.startsWith("/assets/") ? "public, max-age=86400" : "public, max-age=3600") : "no-store";
+    send(res, 200, buf, { "Content-Type": type, "Cache-Control": cache });
   });
 }
 
@@ -183,4 +185,4 @@ http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
   (url.pathname.startsWith("/api/") ? api(req, res, url) : Promise.resolve(serveStatic(req, res, url)))
     .catch(err => { console.error(err); if (!res.headersSent) json(res, 500, { error: "Server error" }); });
-}).listen(PORT, () => console.log(`Eduspark running at http://localhost:${PORT}  (admin: /admin/)`));
+}).listen(PORT, process.env.HOST || undefined, () => console.log(`Eduspark running on ${process.env.HOST || "all interfaces"}:${PORT}  (admin: /admin/)`));
