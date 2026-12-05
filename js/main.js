@@ -395,8 +395,8 @@ $("#enquiry-form")?.addEventListener("submit",async e=>{
   $("#qe-city").insertAdjacentHTML("beforeend",[...new Set(COLLEGES.map(c=>c.city))].sort().map(c=>`<option>${esc(c)}</option>`).join(""));
   const show=()=>{ if(!m.hidden) return; last=document.activeElement; m.hidden=false; document.body.classList.add("qe-open"); m.querySelector("input").focus(); };
   const open=()=>{ if(seen||done||!m.hidden) return; seen=true; show(); };
-  const hc=$(".hcta"); if(hc) hc.insertAdjacentHTML("afterbegin",'<button type="button" class="hbtn hbtn-inq qe-trigger" aria-haspopup="dialog">Inquiry Now</button>');
-  const nv=$("header nav ul"); if(nv) nv.insertAdjacentHTML("beforeend",'<li class="nav-inq"><button type="button" class="qe-trigger" aria-haspopup="dialog">Inquiry Now</button></li>');
+  const hc=$(".hcta"); if(hc) hc.insertAdjacentHTML("afterbegin",'<button type="button" class="hbtn hbtn-inq qe-trigger" aria-haspopup="dialog">Enquiry Now</button>');
+  const nv=$("header nav ul"); if(nv) nv.insertAdjacentHTML("beforeend",'<li class="nav-inq"><button type="button" class="qe-trigger" aria-haspopup="dialog">Enquiry Now</button></li>');
   document.addEventListener("click",e=>{ if(e.target.closest(".qe-trigger")){ seen=true; show(); } });
   const close=()=>{ m.hidden=true; document.body.classList.remove("qe-open"); last&&last.focus&&last.focus(); };
   const onScroll=()=>{ if((document.documentElement.scrollTop||document.body.scrollTop)>30){ removeEventListener("scroll",onScroll); open(); } };
