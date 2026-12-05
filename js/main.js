@@ -1,5 +1,5 @@
-// TODO: replace with the real number (country code, no +/spaces)
-const PHONE = "919999999999";
+// Country code, no +/spaces (used for tel: and WhatsApp links)
+const PHONE = "919031649251";
 
 // Data lives in js/data.js (loaded first): COLLEGES and COURSE_CATS. Course lists there are indicative.
 const $ = s => document.querySelector(s);
