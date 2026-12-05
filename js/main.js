@@ -420,3 +420,28 @@ $("#enquiry-form")?.addEventListener("submit",async e=>{
 // shorter search placeholder on phones so it fits the one-row search bar
 (()=>{ const f=$("#fq"); if(!f) return; const full=f.placeholder, mq=matchMedia("(max-width:620px)");
   const set=()=>{ f.placeholder=mq.matches?"Search college or city":full; }; set(); mq.addEventListener("change",set); })();
+
+// Home hero filter bar: populate states, cities, courses and navigate to colleges.html
+(()=>{
+  const wrap=$("#home-filters"); if(!wrap) return;
+  const q=$("#hq"), st=$("#hstate"), city=$("#hcity"), course=$("#hcourse");
+  const fill=(sel,all,items)=>{ const v=sel.value; sel.innerHTML=`<option value="">${all}</option>`+items.map(i=>`<option>${esc(i)}</option>`).join(""); sel.value=items.includes(v)?v:""; };
+  const cityOpts=()=>uniq(COLLEGES.filter(c=>!st.value||c.state===st.value).map(c=>c.city));
+  fill(st,"All states",states);
+  fill(city,"All cities",cityOpts());
+  course.innerHTML=`<option value="">All courses</option>`
+    +COURSE_CATS.filter(c=>c.live.length).map(c=>`<optgroup label="${esc(c.name)}">${c.live.map(t=>`<option>${esc(t)}</option>`).join("")}</optgroup>`).join("")
+    +(otherCourses.length?`<optgroup label="Other">${otherCourses.map(t=>`<option>${esc(t)}</option>`).join("")}</optgroup>`:"");
+  const go=()=>{
+    const p=new URLSearchParams();
+    if(q.value.trim()) p.set("q",q.value.trim());
+    if(st.value) p.set("state",st.value);
+    if(city.value) p.set("city",city.value);
+    if(course.value) p.set("course",course.value);
+    location.href="colleges.html"+(p.toString()?"?"+p:"");
+  };
+  st.addEventListener("change",()=>{ fill(city,"All cities",cityOpts()); });
+  city.addEventListener("change",go);
+  course.addEventListener("change",go);
+  q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
+})();
