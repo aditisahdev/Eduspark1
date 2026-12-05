@@ -80,7 +80,7 @@ const HEART=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const card=c=>`<article class="lc" data-k="${esc(ckey(c))}"><div class="lt">${c.logo?`<span class="mk logo"><img src="${esc(c.logo)}" alt="" loading="lazy"></span>`:`<span class="mk">${init(c)}</span>`}<div><h3><a href="contact.html">${esc(c.name)}</a></h3><span class="loc">${PIN}${esc(c.city)}<em>${esc(c.state)}</em></span></div></div>
   <div class="tagrow"><div class="tags">${c.courses.slice(0,3).map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
     <label class="cmpchk"><input type="checkbox"${cmpSel.includes(ckey(c))?" checked":""}><span class="co">+ Compare</span><span class="ci">&check; Added</span></label></div>
-  <div class="lf3"><span class="fee">Fees: <b>Not published</b></span><button type="button" class="site view-details">View Details &rarr;</button></div></article>`;
+  <div class="lf3"><span class="fee">Fees: <b>Not published</b></span>${c.site?`<a class="site" href="https://${esc(c.site)}" target="_blank" rel="noopener noreferrer nofollow">Official site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`:`<span class="site off">Website not published</span>`}</div></article>`;
 const isUniversity = c => /univers|vishwavidyalaya|vidyapeeth|deemed/i.test(c.name);
 
 const list=$("#list");
@@ -444,106 +444,4 @@ $("#enquiry-form")?.addEventListener("submit",async e=>{
   city.addEventListener("change",go);
   course.addEventListener("change",go);
   q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
-})();
-
-// College Details modal (View Details -> details + enquiry form)
-(()=>{
-  const modal=document.createElement("div");
-  modal.id="college-modal";
-  modal.className="qe-back";
-  modal.setAttribute("role","dialog");
-  modal.setAttribute("aria-modal","true");
-  modal.setAttribute("aria-labelledby","cd-title");
-  modal.innerHTML=`<div class="qe-box cd-box">
-    <button type="button" class="qe-x" aria-label="Close">&times;</button>
-    <div class="cd-head">
-      <div id="cd-logo"></div>
-      <div>
-        <span class="cd-type" id="cd-type"></span>
-        <h3 id="cd-title"></h3>
-        <p class="cd-loc" id="cd-loc"></p>
-      </div>
-    </div>
-    <div class="cd-section">
-      <h4>Courses Offered</h4>
-      <div class="tags" id="cd-courses"></div>
-    </div>
-    <div class="cd-meta">
-      <div><span>Fees</span><b id="cd-fees">Not published</b></div>
-      <div><span>Official Website</span><b id="cd-site">Not published</b></div>
-      <div><span>Region</span><b id="cd-region">—</b></div>
-    </div>
-    <p class="cd-note">Details are indicative. Talk to an Eduspark counsellor for verified fee structures, eligibility, seat availability, and admission deadlines.</p>
-    <div class="cd-enq">
-      <h4>Enquire About This College</h4>
-      <form id="cd-form">
-        <div class="qe-row">
-          <label>Name *<input name="name" required autocomplete="name" placeholder="Enter name"></label>
-          <label>Mobile *<input name="phone" type="tel" pattern="[0-9+ ]{10,14}" required autocomplete="tel" placeholder="Enter mobile"></label>
-        </div>
-        <div class="qe-row">
-          <label>Email *<input name="email" type="email" required autocomplete="email" placeholder="Enter email"></label>
-          <label>Programme<select name="course" id="cd-course-sel"></select></label>
-        </div>
-        <button class="btn" type="submit">Request College Details &rarr;</button>
-        <p class="qe-msg" id="cd-msg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>`;
-  document.body.appendChild(modal);
-
-  let currentCollege=null;
-  const openModal=c=>{
-    currentCollege=c;
-    $("#cd-logo").innerHTML=c.logo?`<span class="mk logo"><img src="${esc(c.logo)}" alt=""></span>`:`<span class="mk">${init(c)}</span>`;
-    $("#cd-type").textContent=isUniversity(c)?"University":"College";
-    $("#cd-title").textContent=c.name;
-    $("#cd-loc").textContent=`${c.city}, ${c.state}`;
-    $("#cd-courses").innerHTML=c.courses.map(t=>`<span class="t">${esc(t)}</span>`).join("");
-    $("#cd-site").textContent=c.site||"Not published";
-    $("#cd-region").textContent=c.ncr?"Delhi NCR":c.state;
-    const sel=$("#cd-course-sel");
-    sel.innerHTML=`<option value="">Select programme</option>`+c.courses.map(t=>`<option>${esc(t)}</option>`).join("")+`<option>Other</option>`;
-    $("#cd-msg").textContent=""; $("#cd-msg").className="qe-msg";
-    $("#cd-form").reset();
-    modal.classList.add("open");
-    document.body.style.overflow="hidden";
-  };
-  const closeModal=()=>{
-    modal.classList.remove("open");
-    document.body.style.overflow="";
-  };
-  modal.querySelector(".qe-x").addEventListener("click",closeModal);
-  modal.addEventListener("click",e=>{ if(e.target===modal) closeModal(); });
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&modal.classList.contains("open")) closeModal(); });
-
-  document.addEventListener("click",e=>{
-    const btn=e.target.closest(".view-details");
-    if(!btn) return;
-    const cardEl=btn.closest(".lc");
-    if(!cardEl) return;
-    const c=COLLEGES.find(x=>ckey(x)===cardEl.dataset.k);
-    if(c) openModal(c);
-  });
-
-  $("#cd-form").addEventListener("submit",async e=>{
-    e.preventDefault();
-    if(!currentCollege) return;
-    const form=e.target, btn=form.querySelector('button[type="submit"]'), msg=$("#cd-msg");
-    const f=new FormData(form);
-    msg.textContent=""; msg.className="qe-msg"; btn.disabled=true; const label=btn.innerHTML; btn.textContent="Sending…";
-    const ok=await saveEnquiry({
-      name:f.get("name"), phone:f.get("phone"), email:f.get("email"),
-      college:currentCollege.name, city:currentCollege.city, course:f.get("course"), source:"college-details"
-    });
-    btn.disabled=false; btn.innerHTML=label;
-    if(ok){
-      form.reset();
-      msg.className="qe-msg ok";
-      msg.textContent="Thank you! Our counsellor will share the complete details and fee structure shortly.";
-    } else {
-      msg.className="qe-msg bad";
-      msg.textContent="Could not send right now. Please try again, or call us.";
-    }
-  });
 })();
